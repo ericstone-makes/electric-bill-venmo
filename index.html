@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<body>
+<script>
+const p = new URLSearchParams(window.location.search);
+
+const recipient = p.get("r");
+const amount = p.get("a");
+const note = p.get("n");
+
+if (recipient && amount) {
+  window.location =
+    `venmo://paycharge?txn=charge&recipients=${recipient}&amount=${amount}&note=${note || ""}`;
+}
+</script>
+</body>
+</html>
